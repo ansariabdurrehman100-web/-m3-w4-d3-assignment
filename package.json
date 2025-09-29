@@ -1,0 +1,26 @@
+{
+  "name": "express-form",
+  "version": "1.0.0",
+  "description": "",
+  "main": "start.js",
+  "scripts": {
+  "start": "node start.js",
+  "watch": "nodemon start.js",
+  "sass": "sass --watch public/scss:public/css",
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-validator": "^7.2.1",
+    "http-auth": "^4.2.1",
+    "mongoose": "^8.15.1",
+    "pug": "^3.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

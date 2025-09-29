@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  body
+    header
+      nav
+        ul
+          li
+            a(href='/') Home
+          li |
+          li
+            a(href='#') Blog
+        ul 
+          li
+            a(href='/register') Register
+
+    main 
+        h2 All Registrations
+        if registrations.length
+          table(border="1" cellpadding="8" cellspacing="0")
+            thead
+              tr
+                th Name
+                th Email
+                
+            tbody
+              each reg in registrations
+                tr
+                  td #{reg.name}
+                  td #{reg.email}
+                 
+        else
+          p No registrations found.

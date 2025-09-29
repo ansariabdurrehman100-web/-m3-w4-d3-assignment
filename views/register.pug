@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  body 
+    header
+      nav
+        ul
+          li
+            a(href='/') Home
+          li |
+          li
+            a(href='#') Blog
+        ul 
+          li
+           a(href='/register') Register
+
+    main
+      section#intro-text
+        span Simple Kitchen
+        h3 Simple & Comforting Recipes All Year Round
+
+      section#register-form
+        form(action="/register", method="POST")
+          h2 Register To Subscribe 
+          div
+            label(for="name") Name:
+            input(type="text", id="name", name="name", required)
+          div
+            label(for="email") Email:
+            input(type="email", id="email", name="email", required)
+
+          div
+            button(type="submit") Register
