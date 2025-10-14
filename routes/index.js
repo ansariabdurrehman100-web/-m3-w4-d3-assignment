@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
 const auth = require('http-auth');
+const bcrypt = require('bcrypt');
 const router = express.Router();
 
 const { check, validationResult } = require('express-validator');
@@ -51,10 +52,15 @@ router.post(
       .isLength({ min: 1 })
       .withMessage('Please enter an email'),
   ],
-  (req, res) => {
+  async(req, res) => {
     const errors = validationResult(req);
     if (errors.isEmpty()) {
       const registration = new Registration(req.body);
+
+      //general Salt to hash password
+      const salt=await bcrypt.genSalt(10);
+      //set user password to hashed password
+     registration.password = await bcrypt.hash(req.body.password, salt);
       registration.save()
         .then(() => {
           res.render('thankyou', { title: 'Thank You!' });

@@ -4,14 +4,15 @@
   "description": "",
   "main": "start.js",
   "scripts": {
-  "start": "node start.js",
-  "watch": "nodemon start.js",
-  "sass": "sass --watch public/scss:public/css",
-  "test": "echo \"Error: no test specified\" && exit 1"
-},
+    "start": "node start.js",
+    "watch": "nodemon start.js",
+    "sass": "sass --watch public/scss:public/css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "body-parser": "^2.2.0",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
